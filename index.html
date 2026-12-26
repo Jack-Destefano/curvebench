@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Curvebench graphing calculator</title>
+<meta name="claude:search" content="Curvebench is an online graphing calculator. Type equations, functions, inequalities, points, lists or tables in the worksheet on the right and they are graphed live on the left, with sliders, traces, regressions, calculus and statistics. White graph paper, deep teal bar, persimmon accent. Other names: graph plotter, function grapher, math graphing tool.">
+<meta name="description" content="A free online graphing calculator: functions, inequalities, sliders, tables, regressions, calculus and statistics.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3c40'/%3E%3Cpath d='M4 25C11 25 12 7 17 7s4 11 11 11' fill='none' stroke='%23ff6a3d' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="vendor/mathquill/mathquill.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <h1><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 20C10 20 11 4 16 4s4 10 14 10"/></svg>Curvebench</h1>
+  <input id="title" aria-label="Graph title" placeholder="Untitled graph" maxlength="80" autocomplete="off">
+  <nav>
+    <button id="b-new">New</button><button id="b-open">Open</button><button id="b-save">Save</button><button id="b-share" class="hot">Share</button><button id="b-help">Help</button>
+  </nav>
+</header>
+<main>
+  <section id="graph" aria-label="Graph">
+    <canvas id="cv" tabindex="0" role="application" aria-label="Graph. Arrow keys pan, plus and minus zoom, 0 resets the view."></canvas>
+    <div id="tip" hidden></div>
+    <div id="tools">
+      <button id="b-set" aria-label="Graph settings" title="Graph settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+      <button id="b-in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button id="b-out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button id="b-home" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 12l8-7 8 7M7 10v9h10v-9"/></svg></button>
+    </div>
+    <div id="setpanel" class="pop" hidden></div>
+  </section>
+  <section id="sheet" aria-label="Worksheet">
+    <div id="bar">
+      <button id="b-add" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+      <button id="b-undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-3"/></svg></button>
+      <button id="b-redo" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24"><path d="M16 5l4 4-4 4M20 9H10a5 5 0 000 10h3"/></svg></button>
+      <span></span>
+      <button id="b-keys" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.1M12 10h.1M17 10h.1M8 14h8"/></svg>Keypad</button>
+    </div>
+    <div id="list" role="list"></div>
+    <div id="keys" hidden></div>
+  </section>
+</main>
+<div id="menu" class="pop" hidden></div>
+<dialog id="dlg" aria-labelledby="dlg-h"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file" hidden>
+<i id="probe" hidden></i>
+<script src="vendor/jquery.min.js"></script>
+<script src="vendor/mathquill/mathquill.min.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/plot.js"></script>
+<script src="js/examples.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
